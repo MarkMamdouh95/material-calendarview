@@ -1,0 +1,3 @@
+#AGP 8.5 requires JDK 17, JitPack defaults to an older JDK and the build fails without this
+jdk:
+  - openjdk17

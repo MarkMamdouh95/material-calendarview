@@ -29,6 +29,13 @@ android {
             minifyEnabled false
         }
     }
+
+    //since AGP 7.1 the 'release' software component only exists if it is declared here
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()
+        }
+    }
 }
 
 group = "com.github.prolificinteractive"
@@ -49,7 +56,7 @@ afterEvaluate {
     publishing {
         publications {
             create("release", MavenPublication) {
-                from components.findByName("release") ?: components.findByName("default")
+                from components.release
                 groupId = 'com.github.prolificinteractive'
                 artifactId = 'material-calendarview'
                 version = android.defaultConfig.versionName
